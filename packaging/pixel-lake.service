@@ -1,0 +1,13 @@
+[Unit]
+Description=Pixel Lake animated wallpaper
+PartOf=graphical-session.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -sE /usr/share/pixel-lake/desktop/wallpaper.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK

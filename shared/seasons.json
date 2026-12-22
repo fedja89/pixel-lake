@@ -1,0 +1,27 @@
+{
+  "_about": "The year, as dates (month-day). Between two dates everything changes gradually.",
+
+  "_calendar": "From when until when each season looks the way it is described in the other files. The time in between is the transition.",
+  "calendar": {
+    "spring": ["04-12", "05-08"],
+    "summer": ["06-12", "09-14"],
+    "autumn": ["10-12", "11-02"],
+    "winter": ["11-24", "03-05"]
+  },
+  "_holidays": "First and last day of the holiday look, with the Christmas tree and the lights.",
+  "holidays": ["12-14", "01-16"],
+  "_typical": "The day the preview jumps to for each season.",
+  "typical": {"winter": "01-15", "spring": "04-25", "summer": "07-20", "autumn": "10-22"},
+  "_clothes": "From this day on the fisherman wears the clothes of that season.",
+  "clothes": [["03-14", "spring"], ["06-01", "summer"], ["09-10", "autumn"], ["11-20", "winter"]],
+
+  "_curves": "Things with their own dates, as [date, value]. snow: how much of the valley it covers, from the heights down. ice: along the shore of the lake. lake_level: 1 is full, less makes the edge fall dry. flow: how much of its bed the river fills. leaves: share of the trees that have not dropped them yet. fallen: leaves drifting on the lake.",
+  "curves": {
+    "snow":       [["11-22", 0], ["12-14", 1], ["02-20", 1], ["03-18", 0]],
+    "ice":        [["12-01", 0], ["12-20", 1], ["02-12", 1], ["03-08", 0]],
+    "lake_level": [["11-20", 1], ["12-18", 0.9], ["02-25", 0.9], ["03-25", 1]],
+    "flow":       [["12-18", 0.5], ["02-20", 0.5], ["03-20", 1.25], ["04-25", 1.25], ["06-10", 0.95], ["11-20", 0.95]],
+    "leaves":     [["11-03", 1], ["11-24", 0], ["03-28", 0], ["04-18", 1]],
+    "fallen":     [["09-18", 0], ["10-15", 1], ["11-08", 1], ["11-30", 0]]
+  }
+}

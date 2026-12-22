@@ -1,0 +1,2 @@
+[org.nemo.desktop]
+ignored-desktop-handlers=['conky', 'csd-background', 'pixel-lake']

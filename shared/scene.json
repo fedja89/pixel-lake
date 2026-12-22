@@ -1,0 +1,140 @@
+{
+  "_about": "Layout of the scene in pixels, seen from high up and far away. x runs right. On the ground, z runs from the far mountains (0) towards the viewer; a point on the ground appears at screen row ground_top + z - height.",
+  "size": [640, 360],
+  "_view_up": "How many rows of sky above the valley are shown. The picture keeps its size, so as many rows disappear at the bottom, where the panel covers them.",
+  "view_up": 16,
+  "horizon": 133,
+  "ground_top": 117,
+  "sky_bands": 26,
+  "stars": 340,
+  "sun_path": {"rise_x": 140, "set_x": 349, "horizon_y": 141, "height": 120, "radius": 7, "glow": 133},
+  "rings": {
+    "_about": "The rings of the world we stand on, worked out from geometry: a flat ring of dust around the equator, seen from 'latitude' while facing south. Distances are in planet radii. density: [distance, how thick the dust is, 0 to 1]. x and horizon_y: the point on the horizon below the arch. per_degree: pixels per degree sideways and upwards. tilt: degrees. shadow: half the width of the dark notch our world casts on the rings at night (1 = true size).",
+    "latitude": 30, "x": 326, "horizon_y": 142, "per_degree": [3.9, 3.05], "tilt": -5, "shadow": 0.36,
+    "density": [[1.42, 0.0], [1.56, 0.16], [1.66, 0.34], [1.72, 0.62], [1.84, 0.88], [1.95, 0.96], [1.972, 0.84], [1.976, 0.0], [2.078, 0.0],
+                [2.082, 0.68], [2.12, 0.72], [2.19, 0.60], [2.23, 0.30], [2.27, 0.0]]
+  },
+  "moon": {
+    "_about": "The small moon that keeps the gap in the rings open. distance: planet radii, the middle of the gap. radius: pixels. passes: how often a day it crosses the sky (5 is what gravity asks for at this distance; keep it a whole number). highest: an hour at which it stands in the middle of the arch. waves: how far it pulls the edges of the gap, how long one wave is and how far they reach (planet radii, then radians along the ring).",
+    "distance": 2.030, "radius": 2.6, "passes": 5, "highest": 20.3,
+    "waves": {"height": 0.030, "length": 0.055, "reach": 0.16}
+  },
+  "elevator": {"x": 577, "base_y": 71},
+  "floating_towers": {
+    "_about": "Two towers of the city that float. x: distance from the elevator, bottom: where the walls end, below the elevator's foot. height: how many pixels they move up and down, seconds: for one time up and down.",
+    "towers": [{"x": -35, "width": 5, "height": 14, "bottom": 2}, {"x": -26, "width": 5, "height": 20, "bottom": -2}],
+    "height": 2, "seconds": [17, 23], "pulse_seconds": 5
+  },
+  "clouds": [
+    {"x": 258, "y": 80, "length": 130, "height": 6},
+    {"x": 398, "y": 88, "length": 100, "height": 4},
+    {"x": 338, "y": 103, "length": 90, "height": 3}
+  ],
+  "mountains": [
+    {"rock": "far_rock", "snow": "far_snow", "seed": 11, "rough": 10, "scale": 32,
+     "snowline": {"winter": 80, "spring": 30, "summer": 17, "autumn": 25},
+     "points": [[0,83],[51,59],[96,83],[149,45],[200,83],[261,104],[315,115],[373,107],[424,91],[469,93],[523,64],[577,40],[616,59],[640,53]]},
+    {"rock": "mid_rock", "snow": "far_snow", "seed": 23, "rough": 8, "scale": 24,
+     "snowline": {"winter": 19, "spring": 5, "summer": 0, "autumn": 4},
+     "points": [[0,85],[40,101],[88,96],[147,115],[213,123],[285,131],[349,132],[408,125],[461,115],[512,120],[560,109],[603,112],[640,93]]}
+  ],
+  "lake": {"_about": "ice: width of the ice along the shore in the middle of winter. The water level is in seasons.json.", "ice": 0.055, "x": 285, "z": 125, "radius_x": 251, "radius_z": 83, "slant": -0.75, "ragged": 0.22, "seed": 52},
+  "slopes": {
+    "_about": "Forested mountains. 'rise' is how steeply the land climbs away from the lake, as [z, steepness]. Each peak has a place on the ground, a height and a radius.",
+    "rise": [[0, 19], [40, 53], [120, 88], [187, 40], [307, 19]],
+    "ridges": 27, "scale": 53, "seed": 71,
+    "peaks": [
+      {"x": 29,  "z": 61,  "height": 88, "radius": 123},
+      {"x": 139, "z": 35,  "height": 61, "radius": 93},
+      {"x": -8,  "z": 149, "height": 69, "radius": 112},
+      {"x": 261, "z": 19,  "height": 24, "radius": 72},
+      {"x": 451, "z": 27,  "height": 35, "radius": 88},
+      {"x": 672, "z": 69,  "height": 40, "radius": 88},
+      {"x": 656, "z": 133, "height": 61, "radius": 85}
+    ]
+  },
+  "forest": {
+    "_about": "size: tree height in pixels as [z, height]. grow_in_groves: how strongly trees of one kind stand together.",
+    "seed": 83, "cover": 0.62, "leafy_share": 0.5, "grow_in_groves": 1.1, "bushes": 0.5,
+    "size": [[0, 8], [53, 13], [120, 21], [173, 28], [253, 38]]
+  },
+  "clearing": {"x": 530, "z": 162, "radius": 80, "push": 0.95, "height": 4},
+  "trail": {
+    "_about": "Footpath from the cabin to the city, as points on the screen. The land decides where hills and trees hide it.",
+    "points": [[503,281],[524,290],[548,287],[570,274],[586,259],[604,247],[610,233],[594,222],[568,214],[551,203],[556,190],[580,181],[606,172],[616,159],[602,147],[577,139],[560,129],[563,117],[583,108],[596,97],[592,86],[581,77]],
+    "lamp_every": 30
+  },
+  "river": {
+    "_about": "points: [x, z, height, half width] on the ground, from the left edge of the picture to the lake; a big drop in height between two close points is a waterfall. banks: how far the ground around it is shaped to fit. speeds: pixels per second. steps: how often per second it changes. reach: how far ripples spread into the lake.",
+    "points": [[-10, 54, 31, 4.6], [4, 57, 29, 4.4], [13, 60, 28, 5.0], [19, 62, 27, 4.8], [21, 64, 16, 5.0], [26, 67, 15, 6.4],
+               [36, 69, 14, 4.8], [47, 70, 13, 4.6], [55, 72, 12, 5.0], [57, 74, 0.6, 5.2], [59, 76, 0, 6.0], [72, 81, 0, 5.0], [100, 88, 0, 6.0]],
+    "banks": 15,
+    "fall_speed": 11, "stream_speed": 5, "steps": 6, "reach": 34
+  },
+  "water": {
+    "_about": "steps: how often per second the water changes. sway_seconds: reflections swing sideways once in this time. shimmer_seconds: light streaks come and go in this time. glitter: how dense the sparkle below the sun is. glitter_seconds: how long until a spot sparkles again. clear: how much plain water shows between the reflections, at the far shore and how much more near the viewer.",
+    "clear": [-0.78, 0.95],
+    "steps": 4, "sway_seconds": 16, "shimmer_seconds": 40, "glitter": 0.055, "glitter_seconds": 22
+  },
+  "leaves": {
+    "_about": "Fallen leaves on the lake. When they are there is in seasons.json. drifting and gathered: how many are out on the water and at the near shore. falling: how often one falls from a tree, see lake_life.",
+    "drifting": 110, "gathered": 56, "falling": {"every": 75, "chance": 0.75, "lasts": 50}
+  },
+  "birds": {
+    "_about": "Birds flying from tree to tree by day. every and chance: see lake_life. longest: seconds kept free for one flight. flock: most birds at once. speed: pixels per second for close birds. distance: shortest and longest trip. nearest_row: trees further away than this stay empty, the birds would be too small. colors: material, dark ones stand out against snow.",
+    "every": 360, "chance": {"winter": 0.4, "spring": 0.95, "summer": 0.9, "autumn": 0.8},
+    "longest": 50, "flock": 4, "speed": 17, "distance": [100, 340], "nearest_row": 40,
+    "colors": {"snow": "bird_dark", "green": "bird_pale"}
+  },
+  "fisherman": {
+    "_about": "breath_seconds: one breath. idle: how often he does something, bite: how often a fish tugs at the bobber, both as in lake_life. home: hours after sunset when he goes home and after sunrise when he comes back, and his walking speed in pixels per second, also when he hurries home in the rain. stargazing: on this share of the clear summer nights he sits outside for some hours, at x, y on the screen, and has deep thoughts now and then. arms: where each arm sprite sits, measured from the man.",
+    "breath_seconds": 5, "home": {"after_sunset": 0.7, "after_sunrise": 0.3, "walk_speed": 6, "hurry_speed": 11},
+    "stargazing": {"chance": 0.75, "hours": 2.8, "x": 491, "y": 270, "thought": {"every": 70, "chance": 0.8}}, "idle": {"every": 150, "chance": 0.85}, "bite": {"every": 140, "chance": 0.7},
+    "arms": {"rest": [0, 8], "half": [-2, 5], "up": [-2, 2], "wrist": [-2, 6], "stretch": [-2, -4], "hat": [-2, -1]}
+  },
+  "smoke": {
+    "_about": "How much smoke comes from the chimney, 0 to 1, per season.",
+    "day": {"winter": 0.9, "spring": 0.35, "summer": 0.0, "autumn": 0.5},
+    "evening": {"winter": 1.0, "spring": 0.7, "summer": 0.45, "autumn": 0.85}
+  },
+  "wormhole": {
+    "_about": "The flight through space while the valley is being prepared. stars: how many, star_speed: part of the way they come closer per second. dust: two color ranges, dark to bright, dust_speed: how fast it drifts by. mouth: size of the far end in pixels, after a while and at first. opens: seconds until it has opened onto the lake, rim and glow: width and colors of the light around it.",
+    "stars": 520, "star_speed": 0.055, "star_colors": ["#ffffff", "#dfe6ff", "#ffe9c8", "#ffc79a"],
+    "dust": [["#020205", "#0a0810", "#1b131f", "#3a2732", "#6d4a4c", "#b58a70"], ["#020205", "#070a10", "#10171f", "#1f2d38", "#3a5058", "#7b9490"]],
+    "dust_speed": 9, "depth": 110, "shades": 18, "mouth": [24, 9], "opens": 3.2, "rim": 26,
+    "glow": ["#04050e", "#0d0c28", "#221a55", "#3a3691", "#3d74c0", "#62c6e6", "#c8fbff", "#ffffff"]
+  },
+  "battleship": {
+    "_about": "Very rare. chance: how likely it comes on an evening, if the sky is open. after_sunset: between these hours. from_left: how often it comes from the left and flies towards the city, 1 is always. seconds: one passage. y: the row of its middle, it rises a little halfway. The shape is measured in pixels from the stern and from the middle of the hull. towers: [x, half width, height], below the hull when negative. engines: [y, size]. tail: length of the trail behind it. exhaust: speed in pixels per second, length of a puff, number of sparks.",
+    "chance": 0.22, "after_sunset": [-0.6, 4.5], "from_left": 0.8, "seconds": 170, "y": 64, "rise": 4,
+    "length": 268, "half_height": 36, "tail": 70, "beak": 226, "exhaust": {"speed": 15, "puff": 24, "sparks": 16},
+    "top": [[0, -8], [6, -14], [22, -16], [36, -12], [58, -9], [80, -9], [104, -12], [126, -15], [148, -14], [166, -10], [200, -7], [226, -5], [267, 0]],
+    "bottom": [[0, 6], [12, 9], [40, 8], [76, 7], [104, 10], [126, 14], [144, 13], [168, 8], [200, 6], [226, 4], [255, 2], [267, 1]],
+    "towers": [[12, 5, 23], [22, 6, 31], [33, 4, 21], [114, 4, 22], [126, 5, 27], [137, 7, 34], [149, 4, 23], [162, 3, 16],
+               [14, 4, -18], [118, 3, -20], [130, 5, -32], [142, 3, -22]],
+    "ring": {"x": 72, "radius": [13, 32]}, "window_rows": [-11, -7, -4, 4, 7, 10], "engines": [[-4, 3], [4, 3]]
+  },
+  "fireworks": {
+    "_about": "Small and soft, far away above the city. nights: the first minutes of these days. called_seconds: how long they last when called. every: seconds between two bursts. lasts, swell: seconds of one burst, and until it is brightest; never make it flash. x, y, size: from and to, in pixels. fall: how fast the sparks sink.",
+    "nights": ["01-01", "01-14"], "minutes": 10, "called_seconds": 60, "every": 1.3, "lasts": 4.2, "swell": 0.6,
+    "x": [350, 610], "y": [0, 24], "size": [15, 32], "sparks": 64, "fall": 0.8, "colors": ["gold", "blue", "red", "green"]
+  },
+  "lake_life": {
+    "_about": "every: time is cut into parts of this many seconds. chance: how likely it happens once in each part. near_row: fish jump and the visitor appears below this row. shy: the visitor ducks when the mouse comes this close. eyes: middle of each eye in the visitor sprite.",
+    "ring": {"every": 40, "chance": 0.7},
+    "jump": {"every": 180, "chance": 0.7},
+    "visitor": {"every": 900, "chance": 0.7},
+    "near_row": 222, "shy": 24, "eyes": [[3, 3], [9, 3]]
+  },
+  "homestead": {
+    "_about": "Cabin, dock, boat and people as one group. x, y is where the dock meets the shore; everything below is measured from there. facing: which way the dock points. tree: the Christmas tree, only during the holidays, with its foot, its height and how far its light reaches on the ground, across and in depth.",
+    "x": 488, "y": 277, "facing": "left",
+    "cabin": {"x": -52, "y": -27, "long": 34, "deep": 24, "wall": 14, "roof": 14},
+    "woodpile": {"x": -10, "y": -29},
+    "tree": {"x": -9, "y": -7, "size": 52, "seed": 4, "glow": [25, 11]},
+    "dock": {"length": 76, "width": 6, "lamps": [8, 42]},
+    "person": {"x": 66, "y": -46},
+    "rod": {"hand": [76, -38], "tip": [102, -60], "bobber": [121, -42]},
+    "boat": {"x": 30, "y": 8, "length": 24, "width": 5}
+  }
+}

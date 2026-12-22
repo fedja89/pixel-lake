@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pixel Lake
+Comment=Animated pixel-art wallpaper that follows the sun
+Exec=pixel-lake
+Icon=pixel-lake
+Categories=Utility;
+Keywords=wallpaper;background;pixel;lake;
+OnlyShowIn=X-Cinnamon;

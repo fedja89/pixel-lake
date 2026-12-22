@@ -1,0 +1,26 @@
+{
+  "_about": "Light over the day. 'at' is hours relative to midnight, sunrise, noon or sunset. 'sky' runs from the top of the sky to the horizon. Values between keyframes are interpolated.",
+  "_sun_hours": "Sunrise and sunset on the shortest and on the longest day of the year.",
+  "sun_hours": {"shortest": [7.2, 16.0], "longest": [4.9, 20.4]},
+  "lantern": "#ffac5a",
+  "ringshine": "#161a22",
+  "shadows": {
+    "_about": "noon_sun: height of the sun at noon in degrees, on the shortest and on the longest day; lower means longer shadows. lowest_sun: used near sunrise and sunset, so shadows never get endless. sun_distance: smaller makes shadows fan out more. row_depth: how much ground one row of the picture covers, compared to its height. light_left: sunlight that still reaches shaded spots, can be negative to make shade darker.",
+    "noon_sun": [26, 60],
+    "lowest_sun": 19, "sun_distance": 170, "row_depth": 1.6, "light_left": -0.05
+  },
+  "keyframes": [
+    {"name": "midnight",     "at": ["midnight", 0],   "sky": ["#060918", "#0a102b", "#111c40", "#1a2c55", "#264268"], "ambient": "#2c3d68", "sun": "#0c1428", "water": "#0c1a38", "night": 1.0},
+    {"name": "late night",   "at": ["sunrise", -1.9], "sky": ["#070a1c", "#0c1332", "#15214a", "#22325f", "#334a72"], "ambient": "#30406c", "sun": "#0c1428", "water": "#0e1d3c", "night": 1.0},
+    {"name": "first light",  "at": ["sunrise", -1.0], "sky": ["#111a42", "#232c5e", "#434379", "#6f5c8c", "#a27a94"], "ambient": "#47527f", "sun": "#1a1830", "water": "#1e2b55", "night": 0.7},
+    {"name": "dawn",         "at": ["sunrise", -0.2], "sky": ["#34508a", "#5b6fa2", "#9088ac", "#cf9fa4", "#f3c1a0"], "ambient": "#75809f", "sun": "#4a3038", "water": "#4a628c", "night": 0.25},
+    {"name": "sunrise",      "at": ["sunrise", 0.6],  "sky": ["#4a7bb4", "#7499c0", "#a9b5c4", "#e6c9ae", "#ffe0ac"], "ambient": "#848fa6", "sun": "#8a6444", "water": "#567ba0", "night": 0.0},
+    {"name": "morning",      "at": ["sunrise", 2.0],  "sky": ["#427fbe", "#649dd0", "#8fbbdc", "#bcd6e2", "#e0e9dc"], "ambient": "#909cae", "sun": "#807458", "water": "#4c80aa", "night": 0.0},
+    {"name": "noon",         "at": ["noon", 0],       "sky": ["#3878be", "#5796d2", "#81b5e0", "#acd1e8", "#d2e7ea"], "ambient": "#98a4b2", "sun": "#7a745e", "water": "#427aa8", "night": 0.0},
+    {"name": "afternoon",    "at": ["sunset", -2.0],  "sky": ["#4079b4", "#6699c6", "#98b9cc", "#cfcdb8", "#efd8a4"], "ambient": "#909aa4", "sun": "#8c7650", "water": "#4a7a9e", "night": 0.0},
+    {"name": "golden hour",  "at": ["sunset", -0.6],  "sky": ["#3c5c98", "#73739f", "#be8a8a", "#f0a262", "#ffcb6e"], "ambient": "#7c7688", "sun": "#b4703a", "water": "#566488", "night": 0.1},
+    {"name": "sunset",       "at": ["sunset", 0.2],   "sky": ["#262f66", "#54467f", "#9a557f", "#da6f60", "#f7a058"], "ambient": "#625a80", "sun": "#703c38", "water": "#403c6c", "night": 0.45},
+    {"name": "dusk",         "at": ["sunset", 1.0],   "sky": ["#10173e", "#20265a", "#403870", "#694a7c", "#93627e"], "ambient": "#424a78", "sun": "#1c1830", "water": "#1c2550", "night": 0.85},
+    {"name": "nightfall",    "at": ["sunset", 2.0],   "sky": ["#070b1e", "#0c1433", "#16224a", "#22335e", "#31496f"], "ambient": "#2f3f6b", "sun": "#0c1428", "water": "#0e1c3b", "night": 1.0}
+  ]
+}

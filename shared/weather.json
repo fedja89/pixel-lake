@@ -1,0 +1,36 @@
+{
+  "_about": "Random weather that fits the season. clouds and wind go from 0 to 1 and wander around the average given for each season. Above 0.75 the clouds close to a grey blanket. rain: how wet the air is; it only rains from a closed blanket, and in the cold it snows instead. storm: how likely rain turns into a thunderstorm. spread: how far they wander. hours: how long a kind of weather lasts, roughly.",
+  "clouds": {"average": {"winter": 0.45, "spring": 0.42, "summer": 0.28, "autumn": 0.46}, "spread": 1.4, "hours": 7},
+  "wind":   {"average": {"winter": 0.34, "spring": 0.36, "summer": 0.24, "autumn": 0.46}, "spread": 1.0, "hours": 5},
+  "rain":   {"average": {"winter": 0.45, "spring": 0.55, "summer": 0.65, "autumn": 0.55}, "spread": 1.6, "hours": 3},
+  "storm":  {"average": {"winter": -0.6, "spring": 0.10, "summer": 0.95, "autumn": 0.0}, "spread": 1.5, "hours": 4},
+
+  "_kinds": "What the W key in the preview goes through. 'ease' is how many seconds a change takes there.",
+  "ease": 8,
+  "kinds": {
+    "clear":    {"clouds": 0.08, "wind": 0.15, "rain": 0, "storm": 0},
+    "cloudy":   {"clouds": 0.62, "wind": 0.35, "rain": 0, "storm": 0},
+    "windy":    {"clouds": 0.45, "wind": 1.0, "rain": 0, "storm": 0},
+    "overcast": {"clouds": 1.0,  "wind": 0.30, "rain": 0, "storm": 0},
+    "rain":     {"clouds": 1.0,  "wind": 0.45, "rain": 0.8, "storm": 0},
+    "storm":    {"clouds": 1.0,  "wind": 0.85, "rain": 1.0, "storm": 1}
+  },
+
+  "_holidays": "Natural weather during the holidays, in the cold: snow from an open sky. clouds: the usual clouds times this, so the sky never closes. air: it snows when the air is wetter than the first number, fully from the second one. snow: how strong, 1 is a full snowfall.",
+  "holidays": {"clouds": 0.55, "air": [0.35, 0.65], "snow": 0.6},
+  "_sky": "Clouds that drift over the valley. number: most of them at once. speed: pixels per second for the closest ones, in calm air and in a storm. shadow_size: how large their shadows on the land are, across and in depth. shadow_share: how much of the land they cover in cloudy weather.",
+  "sky": {"number": 15, "speed": [0.30, 1.6], "shadow_size": [95, 42], "shadow_share": 0.55},
+
+  "_falling": "Rain. layers: drops far away and close by, with their number, speed in pixels per second and length in pixels. rings: how many show on the lake at once, and how long each lasts. splashes: on the roof, the dock and the boat. flakes: the same for snow, with the size of a flake in pixels.",
+  "falling": {
+    "layers": [{"number": 620, "speed": 150, "length": 3, "color": "rain_far"}, {"number": 210, "speed": 250, "length": 7, "color": "rain"}],
+    "rings": 420, "ring_seconds": 0.8, "splashes": 14,
+    "flakes": [{"number": 950, "speed": 13, "size": 1, "color": "flake_far"}, {"number": 520, "speed": 21, "size": 1, "color": "flake"}, {"number": 110, "speed": 31, "size": 2, "color": "flake"}]
+  },
+
+  "_lightning": "Gentle on purpose: every flash swells and fades once and never flickers. every: there is at most one flash in this many seconds, and they are never closer than two thirds of it. swell, fade: seconds. strength: 0 to 1. bolts: share of the flashes with a visible bolt.",
+  "lightning": {"every": 30, "swell": 0.8, "fade": 2.8, "strength": 0.36, "bolts": 0.4},
+
+  "_trees": "Trees that sway. smallest: smaller trees, in pixels, stand still. steps: how often per second they move. bend: how many pixels the top of the largest tree moves in a storm. gust: length of a gust in pixels, and its speed in pixels per second.",
+  "trees": {"smallest": 15, "steps": 5, "bend": 2.6, "gust": [85, 38]}
+}

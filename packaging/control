@@ -1,0 +1,15 @@
+Package: pixel-lake
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: all
+Maintainer: Fedja Lekic <7680095+fedja89@users.noreply.github.com>
+Homepage: https://github.com/fedja89/pixel-lake
+Depends: python3 (>= 3.10), python3-gi, python3-numpy, python3-pygame, python3-astral, python3-xlib, gir1.2-gtk-3.0, gir1.2-xapp-1.0, nemo, systemd, tzdata
+Recommends: cinnamon
+Description: Calm animated pixel-art wallpaper for Cinnamon
+ A lake below the mountains, with a fisherman, changing seasons and weather,
+ and a distant city with a space elevator. The light follows the real sun.
+ .
+ The wallpaper lies behind the desktop icons, sleeps while nobody can see it,
+ and is controlled from an icon in the panel. It never uses the network.

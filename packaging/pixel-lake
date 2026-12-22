@@ -1,0 +1,3 @@
+#!/bin/sh
+systemctl --user reset-failed pixel-lake.service 2>/dev/null
+exec systemctl --user start pixel-lake.service

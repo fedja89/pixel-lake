@@ -1,0 +1,9 @@
+__pycache__/
+*.deb
+/PROJECT.md
+/dev/
+/settings.json
+/Screenshot*
+/docs/tree-study/
+/docs/holidays/
+/docs/full-size.png

@@ -1,0 +1,181 @@
+{
+  "_about": "Each character is one pixel, looked up in 'keys'. A dot is transparent. 'material:side' picks the lit side: L left, R right, F flat, S shade.",
+  "keys": {
+    "h": "hair:F", "g": "hair_grey:F", "s": "skin:F",
+    "d": "skin_dark:F", "D": "skin_dark:S", "G": "frame:F", "*": "glint",
+    "c": "coat:F", "C": "coat:L", "k": "coat_dark:F", "R": "coat:R",
+    "a": "sleeve:F", "A": "sleeve:R", "e": "sleeve:S", "t": "trousers:F",
+    "u": "trousers_dark:F", "b": "boot:F", "o": "gear:F",
+    "w": "wrist:0", "n": "hat:F", "N": "hat:R", "m": "hat_dark:F",
+    "8": "flake:0", "J": "fabric:F", "Y": "fabric:S", "M": "mug:F", "W": "mug:S",
+    "L": "wood:L", "P": "wood_dark:F",
+    "f": "fish:F", "F": "fish:T", "j": "fish:S", "z": "alien:F", "Z": "alien:S", "1": "alien:T", "E": "alien_eye:0", "I": "alien_tip:0"
+  },
+  "fish_up": [
+    "...FF",
+    "..FfF",
+    ".Ffj.",
+    "jfj..",
+    ".j..."
+  ],
+  "fish_flat": [
+    "j.FFF..",
+    "jFfffFF",
+    "j.jjj.."
+  ],
+  "fish_down": [
+    ".j...",
+    "jfF..",
+    ".ffF.",
+    "..jfF",
+    "...jf"
+  ],
+  "visitor": [
+    ".I.........I.",
+    "..Z.......Z..",
+    "..EEE...EEE..",
+    ".1EEE111EEE1.",
+    ".zEEEzzzEEEz.",
+    "1zzzzzzzzzzzz",
+    "zzzzzzzzzzzzZ",
+    "ZzzzzzzzzzzZZ"
+  ],
+  "_birds": "1 is the lighter part of a bird, 2 the darker part. The season decides the color.",
+  "bird_small_up": ["1.1", ".2."],
+  "bird_small_flat": ["111"],
+  "bird_small_down": [".1.", "2.2"],
+  "bird_small_sits": ["1", "2"],
+  "bird_big_up": ["1...1", ".1.1.", "..2.."],
+  "bird_big_flat": ["11.11", "..2.."],
+  "bird_big_down": ["..1..", ".121.", "2...2"],
+  "bird_big_sits": ["1.", "12", "2."],
+  "hat_winter": [
+    "....nnn....",
+    "...nnnnn...",
+    "..nnnnnNN..",
+    "..nnnnnNN..",
+    "..mmmmmmm.."
+  ],
+  "hat_summer": [
+    "...........",
+    "...nnnnn...",
+    "..nnnnnNN..",
+    "..nnnnnNN..",
+    "..mnnnnnm.."
+  ],
+  "person_head": [
+    "...hhhhh...",
+    "..hhhhhhh..",
+    ".GghhhhhgG.",
+    "..shhhhhs..",
+    "...oDDDo..."
+  ],
+  "person_body": [
+    "..CcccccR..",
+    ".CCcccccRR.",
+    "CCcccccccRR",
+    "..ckccckcAA",
+    "..ckccckcAA",
+    "..kkkkkkke."
+  ],
+  "person_breath": [
+    ".CCcccccRR.",
+    ".CCcccccRR.",
+    "CCcccccccRR",
+    "..ckccckcAA",
+    "..ckccckcAA",
+    "..kkkkkkke."
+  ],
+  "_chair": "A folding chair from behind. He sits in it, so it hides his lower back.",
+  "chair": [
+    "L.......L",
+    "LJJJJJJJL",
+    "LJJJJJJJL",
+    "LYYYYYYYL",
+    "P.......P",
+    "PYYYYYYYP",
+    "P.P...P.P",
+    "P..P.P..P",
+    "P.......P"
+  ],
+  "_walk": "Walking to the right, seen from the side.",
+  "walk_head": [
+    ".hhhhh.",
+    "hhhhhhs",
+    "hgssG*s",
+    ".hsssss",
+    "..dss.."
+  ],
+  "walk_body": [
+    ".Cccc.",
+    "Cccccc",
+    "Ccaacc",
+    ".kaak.",
+    ".ttts."
+  ],
+  "walk_legs_1": [".tttt..", ".tt.tt.", "bb...bb"],
+  "walk_legs_2": ["..ttt..", "..ttu..", "..bbb.."],
+  "_snow_on_hat": "Lies on top of the winter hat after a while in the snow.",
+  "snow_on_hat_1": ["888"],
+  "snow_on_hat_2": [".888.", "88888"],
+  "_gazing": "Sitting on a blanket, leaning back on his hands and looking up.",
+  "gazing": [
+    "...sss......",
+    "..hs*s......",
+    ".hhss.......",
+    ".hhCc.......",
+    "..Cccc......",
+    ".aCccc..tt..",
+    ".a.ccctttttb",
+    "JsJJJJJJJJbb",
+    ".JYJYJYJYJY."
+  ],
+  "_thought": "What he thinks stays his secret.",
+  "thought": [
+    ".MMMMMMM.",
+    "MMMMMMMMM",
+    "MMoMoMoMM",
+    "MMMMMMMMW",
+    ".MMMMMWW."
+  ],
+  "_arms": "The free arm. 'arms' under 'fisherman' in scene.json says where each one goes.",
+  "arm_rest": ["aa", "aa", ".e"],
+  "arm_half": [
+    "MM...",
+    "MWs..",
+    ".aaa."
+  ],
+  "arm_up": [
+    "..MM",
+    "..MW",
+    "..s.",
+    ".aa.",
+    ".aa."
+  ],
+  "arm_wrist": [
+    "sw...",
+    ".aaa.",
+    "...a."
+  ],
+  "arm_stretch": [
+    "s....",
+    "a....",
+    "aa...",
+    ".a...",
+    ".aa..",
+    "..a..",
+    "..a..",
+    "..aa.",
+    "...a.",
+    "...C."
+  ],
+  "arm_hat": [
+    "...ss",
+    "..aa.",
+    ".aa..",
+    ".a...",
+    ".aa..",
+    "..aa.",
+    "..aa."
+  ]
+}

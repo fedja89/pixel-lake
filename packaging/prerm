@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+    deb-systemd-invoke --user stop pixel-lake.service || true
+fi
+py3clean -p pixel-lake
