@@ -28,9 +28,9 @@ from .shadows import Shadows
 from .sky import EXTRA, Sky, elevator_step
 from .snow import SnowMap
 from .sun import place_of_zone, sun_table
-from .tools import Preparation, clamp
+from .tools import Preparation, Steps, clamp
 from .trees import drops_leaves
-from .water import Lake
+from .water import Lake, Mirror
 from .weather import Weather
 
 SHARED = Path(__file__).resolve().parents[2] / "shared"
@@ -63,8 +63,9 @@ class Scene:
         self.calendar_year, self.clock = None, None
         self._world = None
         self._stage, self._place = None, None
-        self.unhurried, self._coming = False, None
-        self._last_day, self._last_dress = None, None
+        self.shadows_wait = 0
+        self.unhurried, self.behind, self._coming, self._kept = False, False, None, {}
+        self._dressed = {}
         self.life = LakeLife(self.data, self.slots, self.sprites)
         self.birds = Birds(self.data["birds"], self.slots, self.sprites)
         self.fisherman = Fisherman(self.data, self.slots, self.sprites)
@@ -84,6 +85,9 @@ class Scene:
     def begin_year(self, year, place=None):
         self.calendar_year = self.weather.seed = self.battleship.seed = year
         self.year.follow_sun(sun_table(year, place or place_of_zone()))
+
+    def can(self, what):
+        return {"fireworks": self.dark, "man": self.fisherman.place in ("dock", "lawn")}.get(what, True)
 
     def call(self, what, seconds):
         if what in ("battleship", "fireworks"):
@@ -220,7 +224,10 @@ class Scene:
 
     def _shade(self, season, day):
         key = self._stage, round(season.daylight, 2), day
-        if key != self._last_shade_key:
+        last = self._last_shade_key
+        if self.unhurried and last and last[0] == key[0] and abs(last[2] - day) < self.shadows_wait:
+            return self._last_shade
+        if key != last:
             path = self.data["sun_path"]
             sun_x = path["rise_x"] + (path["set_x"] - path["rise_x"]) * day
             self._last_shade_key = key
@@ -257,27 +264,38 @@ class Scene:
             self._coming = None
         elif self._place_ready(season.stage):
             self._stage, self._place = self._coming.stage, self._coming.result
-            self._coming, self._last_day = None, None
+            self._coming, self._dressed = None, {}
             self.life.settle(self._place.lake.visible & ~self.fisherman.outline())
             self.rain.settle(self._place.lake.visible, self._place.objects != EMPTY)
-        if season.day != self._last_day:
-            place, world = self._place, self._world
-            snowlines = [season.mix(mountain["snowline"]) for mountain in self.data["mountains"]]
-            self._last_day = season.day
-            self._last_dress = (place.snow.cover(place.layer, self.slots, season.snow, snowlines),
-                                place.home.snow.cover(place.objects, self.slots, season.snow, snowlines))
-        return self._last_dress
+        self.behind = season.stage != self._stage
+        place = self._place
+        snowlines = [season.mix(mountain["snowline"]) for mountain in self.data["mountains"]]
+        return (self._covered("layer", place.snow, place.layer, season.snow, snowlines),
+                self._covered("objects", place.home.snow, place.objects, season.snow, []))
+
+    def _covered(self, name, snow, layer, valley, snowlines):
+        return self._keep(self._dressed, name, (valley, *snowlines), lambda: snow.cover(layer, self.slots, valley, snowlines))
+
+    @staticmethod
+    def _keep(kept, name, key, make):
+        found = kept.get(name)
+        if found is None or found[0] != key:
+            found = kept[name] = key, make()
+        return found[1]
 
     def _place_ready(self, stage):
         wait = not self.unhurried or self._place is None
         if self._coming is None or wait and self._coming.stage != stage:
-            self._coming = Preparation(lambda: self._arrange(*stage))
+            self._coming = self._prepare_place(stage)
             self._coming.stage = stage
         if wait:
             self._coming.wait()
         return self._coming.finished()
 
-    def _paint(self):
+    def _prepare_place(self, stage):
+        return Steps(self._arrange(*stage))
+
+    def _paint_valley(self):
         leafy, bare = (Landscape(self.width, self.height, self.slots) for _ in range(2))
         snow = SnowMap(self.width, self.height)
         for number, mountain in enumerate(self.data["mountains"]):
@@ -285,7 +303,10 @@ class Scene:
             if number == 0:
                 paint_city(leafy, self.data)
         bare.layer[:] = leafy.layer
-        tops = paint_land(leafy, bare, self.land)
+        return leafy, bare, snow, paint_land(leafy, bare, self.land)
+
+    def _paint(self):
+        leafy, bare, snow, tops = self._paint_valley()
         can_drop = np.array([drops_leaves(*(tree[n] for n in (4, 3, 6))) for tree in self.land.trees()] + [False])
         luck = hash01(np.where(can_drop[leafy.owner], leafy.owner, bare.owner), 0, 192)
 
@@ -316,38 +337,51 @@ class Scene:
         return SimpleNamespace(in_front=in_front, tops=tops, snow=snow)
 
     def _arrange(self, leaves, level, ice, flow, festive):
-        world, land, home = self._world, self.land, self._world.homes[festive]
+        world, land, home, kept = self._world, self.land, self._world.homes[festive], self._kept
+        materials, ice_cover = self._keep(kept, "ground", (level, ice, flow), lambda: land.ground_slots(
+            self.slots, level, ice * self.data["lake"]["ice"], flow))
+        yield
         dropped = world.luck >= leaves
         layer, depth, shadows_on = (np.where(dropped, getattr(world.bare, name), getattr(world.leafy, name))
                                     for name in ("layer", "depth", "ground"))
         scene = SimpleNamespace(layer=layer, depth=depth, thickness=world.leafy.thickness,
                                 width=self.width, height=self.height)
-        materials, ice_cover = land.ground_slots(self.slots, level, ice * self.data["lake"]["ice"], flow)
         ground = materials[world.leafy.ground_z, np.arange(self.width)]
         for shadows in (2, 3):
             ground = np.where(shadows_on >= shadows, self.slots.darker[ground], ground)
         layer[shadows_on > 0] = ground[shadows_on > 0]
+        yield
         snow = world.snow.with_valley(depth >= 0, land.heights[depth, np.arange(self.width)])
-
         is_water = self._on_screen(world.leafy, land.lake_at(level))
         is_river = self._on_screen(world.leafy, land.river_at(flow, level)) & (shadows_on == 1)
         river = River(self.data["river"], self.slots, land, is_river, depth)
         river.paint(layer, layer, 0)
+        yield
+        mirror = self._keep(kept, "mirror", level, lambda: Mirror(self.data, is_water, layer == EMPTY))
+        yield
         objects = home.in_front.layer
         objects = np.where((objects >= self.slots.count) & ~is_water, EMPTY, objects)
         visible = is_water & (shadows_on > 0) & (objects == EMPTY) & ~self._on_screen(world.leafy, ice_cover)
         mouth = land.mouth_at(level)
-        lake = Lake(self.data, self.slots, is_water, layer == EMPTY, visible, mouth)
+        lake = self._keep(kept, "lake", (level, visible.tobytes()), lambda: Lake(
+            self.data, self.slots, mirror, is_water, visible, mouth))
+        yield
         leaves = Leaves(self.data["leaves"], self.slots, visible, mouth, self.data["ground_top"])
         shadows = Shadows(self.lighting.data["shadows"], self.data["ground_top"], home.tops, (scene, home.in_front))
         rows = np.where(home.in_front.depth >= 0, home.in_front.depth, depth)
+        yield
         owner = np.where(dropped, world.bare.owner, world.leafy.owner)
-        feet = np.array([land.rows[tree[0], clamp(tree[2], 0, self.width - 1)] + tree[1] for tree in land.trees()])
-        swaying = Swaying(self.weather.settings, land.trees(), owner, depth, objects == EMPTY, feet)
-        return SimpleNamespace(home=home, snow=snow, layer=layer, objects=objects, lake=lake, river=river, leaves=leaves, shadows=shadows,
-                               rows=rows, swaying=swaying, open_sky=(layer == EMPTY) & (objects == EMPTY),
+        swaying = Swaying(self.weather.settings, land.trees(), owner, depth, objects == EMPTY, self._feet())
+        yield
+        return SimpleNamespace(home=home, snow=snow, layer=layer, objects=objects, lake=lake, river=river, leaves=leaves,
+                               shadows=shadows, rows=rows, swaying=swaying, open_sky=(layer == EMPTY) & (objects == EMPTY),
                                behind=(depth < 0) & (objects == EMPTY),
                                treetops=Treetops(land, scene, home.in_front))
+
+    def _feet(self):
+        rows = self.land.rows
+        return self._keep(self._kept, "feet", None, lambda: np.array(
+            [rows[tree[0], clamp(tree[2], 0, self.width - 1)] + tree[1] for tree in self.land.trees()]))
 
     def _on_screen(self, canvas, points):
         return points[canvas.ground_z, np.arange(self.width)] & (canvas.ground_z >= 0)

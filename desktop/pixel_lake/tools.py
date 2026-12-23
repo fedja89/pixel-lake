@@ -28,6 +28,19 @@ class Preparation(threading.Thread):
         return self.result
 
 
+class Steps(Preparation):
+    def __init__(self, steps):
+        super().__init__(lambda: finish(steps))
+
+
+def finish(steps):
+    while True:
+        try:
+            next(steps)
+        except StopIteration as end:
+            return end.value
+
+
 def smoothstep(way):
     return way * way * (3 - 2 * way)
 

@@ -44,10 +44,22 @@ The code has no comments. These are the things you cannot guess from it. All set
 
 - While the seasons pass, a few days and nights go by as well: about 5 for a whole year, each 4.5 seconds long, ending at the chosen time.
   Never make them much shorter, day and night would start to flicker. Changing only the time takes up to 8 seconds.
-- Fluid at 25 pictures per second: while `Scene.unhurried` is set, a new state of leaves, snow and water (`_arrange`, over 100 ms) is prepared in a
+- Fluid at 25 pictures per second: while `Scene.unhurried` is set, a new state of leaves, snow and water (`_arrange`) is prepared in a
   thread and swapped in when ready, a moment late. Without it, `_place_ready` waits, so jumps are always exact. `_arrange` must therefore
   not change anything outside itself. Shadows are always calculated at the same time as the sky.
 - Always forwards. Only a way back of less than 4% (two weeks, or one hour) is a direct jump. Falling asleep or pausing ends it at the goal.
+
+## In the browser (`web/`)
+
+- The page runs the same scene code with Pyodide. `director.py` turns the choices into day, hour and transition, and `choices.py` holds their
+  names. Desktop and page share both.
+- Browsers have no threads for Python, so `web/lake.py` replaces `Preparation` and `Steps` of `tools.py` before the scene is loaded.
+  `_arrange` is a generator: every `yield` is a place where the page may draw a picture in between. The desktop runs it in one go.
+- `helper.js` runs a second Python that calculates `_arrange` and sends the result over. Things both sides already have (`shared` in
+  `web/lake.py`) are sent as names only. If no answer comes within 3 seconds, the page calculates it itself.
+- `valley.py` stores the result of `_paint_valley` while building. Without `valley.npz` the page paints the forest itself, 6 seconds slower.
+- `Scene.shadows_wait` lets the shadows move in larger steps during a season change. It is 0 on the desktop.
+- `python.js`, `worker.js` and `helper.js` are module workers, because Pyodide needs that.
 
 ## Careful
 

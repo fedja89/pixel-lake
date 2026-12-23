@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+:root {
+    color-scheme: dark;
+    accent-color: #56a8be;
+}
+
+body {
+    background: #0b1020;
+    color: #e2e8f0;
+    font: 15px/1.4 system-ui, sans-serif;
+}
+
+#view {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+canvas {
+    grid-area: 1 / 1;
+    width: 100%;
+    background: #020205;
+    image-rendering: pixelated;
+    touch-action: manipulation;
+}
+
+#message {
+    grid-area: 1 / 1;
+    z-index: 1;
+    max-width: 90%;
+    padding: 0.5em 1.4em;
+    border-radius: 2em;
+    background: #020205b0;
+    font-size: 1.2em;
+    text-align: center;
+    transition: opacity 0.6s ease, visibility 0s 0.6s;
+}
+
+.open #message {
+    opacity: 0;
+    visibility: hidden;
+}
+
+fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+#panel {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    transition: opacity 1s ease;
+}
+
+#panel:disabled {
+    opacity: 0.35;
+}
+
+#sliders {
+    display: grid;
+    grid-template-columns: auto 1fr 7.5em auto 1fr 7.5em;
+    gap: 4px 10px;
+    align-items: center;
+}
+
+#sliders input {
+    width: 100%;
+    min-height: 26px;
+}
+
+output {
+    font-variant-numeric: tabular-nums;
+}
+
+#buttons, #groups fieldset, footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    align-items: center;
+}
+
+#groups {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin: 6px 0;
+}
+
+#groups fieldset:last-child {
+    grid-column: 1 / -1;
+}
+
+legend {
+    float: left;
+    width: 4.6em;
+    padding: 0;
+    color: #8c96aa;
+}
+
+button, #groups label {
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: #2c344a;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+#buttons label {
+    display: flex;
+    gap: 6px;
+    margin-left: 6px;
+}
+
+#groups input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#groups label:has(:checked) {
+    background: #56a8be;
+    color: #0b1020;
+}
+
+button:hover:enabled, #groups label:hover {
+    border-color: #56a8be;
+}
+
+:focus-visible, #groups label:has(:focus-visible) {
+    outline: 2px solid #e2e8f0;
+    outline-offset: 2px;
+}
+
+:disabled, :disabled label {
+    cursor: default;
+}
+
+#panel:enabled button:disabled {
+    opacity: 0.4;
+}
+
+footer {
+    justify-content: space-between;
+}
+
+a {
+    color: #8fd0e0;
+}
+
+@media (max-width: 860px) {
+    #sliders {
+        grid-template-columns: auto 1fr 7.5em;
+    }
+
+    #groups {
+        grid-template-columns: 1fr;
+    }
+
+    button, #groups label {
+        padding: 7px 12px;
+    }
+
+    legend {
+        float: none;
+        width: 100%;
+    }
+}

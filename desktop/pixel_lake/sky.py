@@ -22,6 +22,8 @@ class Sky:
         self.width, self.height = scene["size"][0], scene["horizon"]
         self.yy, self.xx = np.mgrid[-EXTRA:self.height, 0:self.width]
         self.dither = BAYER[self.yy % 4, self.xx % 4]
+        self.fx, self.fy = self.xx.astype(float), self.yy.astype(float)
+        self.depth = np.clip(self.yy / self.height, 0, 1)
         self.items = np.zeros(self.yy.shape, int)
         self._stars()
         self.behind_rings = self.items.copy()
@@ -43,10 +45,11 @@ class Sky:
 
     def _behind_clouds(self, sun, night, moon):
         path, bands = self.scene["sun_path"], self.slots.bands
-        distance = np.hypot(self.xx - sun[0], self.yy - sun[1])
+        distance = np.hypot(self.fx - sun[0], self.fy - sun[1])
         low = clamp((sun[1] - 47) / 80, 0.12)
-        glow = np.clip(1 - distance / path["glow"], 0, 1) ** 1.6 * 0.42 * low
-        depth = np.clip(self.yy / self.scene["horizon"], 0, 1) + glow
+        glow, depth = 1 - distance / path["glow"], self.depth.copy()
+        near_sun = glow > 0
+        depth[near_sun] += glow[near_sun] ** 1.6 * 0.42 * low
         band = np.clip(np.floor(depth * (bands - 1) + self.dither), 0, bands - 1).astype(int)
         disc = distance <= path["radius"] + 0.3
         items = self.items

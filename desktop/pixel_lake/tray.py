@@ -7,11 +7,9 @@ gi.require_version("XApp", "1.0")
 from gi.repository import Gtk, XApp
 
 from . import autostart
-from .settings import CHOICES
+from .choices import CALLS, CHOICES
 
 ICON = Path(__file__).with_name("icon.svg")
-CALLS = {"battleship": "Battleship", "visitor": "Lake visitor", "birds": "Birds", "fish": "Fish",
-         "fireworks": "Fireworks", "man": "Fisherman"}
 
 
 class Tray:
@@ -47,10 +45,8 @@ class Tray:
         self.at_login.set_sensitive(autostart.available())
         self.at_login.set_active(autostart.enabled())
         scene = None if paused else self.wallpaper.scene
-        for item in self.calls.values():
-            item.set_sensitive(scene is not None)
-        self.calls["fireworks"].set_sensitive(scene is not None and scene.dark)
-        self.calls["man"].set_sensitive(scene is not None and scene.fisherman.place in ("dock", "lawn"))
+        for what, item in self.calls.items():
+            item.set_sensitive(scene is not None and scene.can(what))
 
     def _switch_login(self):
         if self.at_login.get_active() != autostart.enabled():

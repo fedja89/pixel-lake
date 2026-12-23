@@ -16,28 +16,14 @@ def tint_water(picture, rows, cols, variant, count, visible=None):
     picture[rows[wet], cols[wet]] += (variant - now[wet] % SHADED) * count
 
 
-class Lake:
-    def __init__(self, scene, slots, is_water, is_sky, visible, mouth):
-        self.scene, self.slots, self.settings = scene, slots, scene["water"]
+class Mirror:
+    def __init__(self, scene, is_water, is_sky):
         self.height, self.width = is_water.shape
-        self.visible, self.river_mouth = visible, mouth
-        self.wet = is_water.ravel()
-        self._find_mirrored(is_water, is_sky)
-        self._prepare_surface(is_water)
-
-    def _find_mirrored(self, is_water, is_sky):
-        shore = np.zeros(is_water.shape)
-        current = np.zeros(self.width)
-        for y in range(1, self.height):
-            starts = is_water[y] & ~is_water[y - 1]
-            current = np.where(starts, y, current)
-            shore[y] = current
-        reach = 7
-        padded = np.pad(np.where(is_water, shore, np.nan), ((0, 0), (reach, reach)), constant_values=np.nan)
-        windows = np.stack([padded[:, i:i + self.width] for i in range(2 * reach + 1)])
-        with np.errstate(all="ignore"):
-            counts = np.sum(~np.isnan(windows), axis=0)
-            shore = np.where(counts > 0, np.nansum(windows, axis=0) / np.maximum(counts, 1), shore)
+        starts = np.zeros(is_water.shape, int)
+        starts[1:] = (is_water[1:] & ~is_water[:-1]) * np.arange(1, self.height)[:, None]
+        shore = np.maximum.accumulate(starts, axis=0)
+        counts, total = self._around(is_water), self._around(np.where(is_water, shore, 0))
+        shore = np.where(counts > 0, total / np.maximum(counts, 1), shore)
 
         rows, cols = np.nonzero(is_water)
         depth = rows - shore[rows, cols]
@@ -48,10 +34,14 @@ class Lake:
             source_rows = np.where(wet, np.maximum(source_rows - 2, 0), source_rows)
 
         skyline = np.argmin(is_sky, axis=0) - 1
-        sky_rows = self.scene["horizon"] - (rows - rows.min())
+        sky_rows = scene["horizon"] - (rows - rows.min())
         sky_rows = np.clip(sky_rows, 1 - EXTRA, np.maximum(skyline[cols], 0))
         self.rows, self.cols, self.source_rows, self.sky_rows = rows, cols, source_rows, sky_rows
         self.shows_sky = is_sky[source_rows, cols]
+
+    def _around(self, values, reach=7):
+        total = np.cumsum(np.pad(values, ((0, 0), (reach + 1, reach))), axis=1, dtype=int)
+        return total[:, 2 * reach + 1:] - total[:, :-2 * reach - 1]
 
     def mirror(self, picture, sky):
         mirrored = np.zeros(self.height * self.width, int)
@@ -59,7 +49,17 @@ class Lake:
             self.shows_sky, sky[self.sky_rows + EXTRA, self.cols], picture[self.source_rows, self.cols])
         return mirrored
 
-    def _prepare_surface(self, is_water):
+
+class Lake:
+    def __init__(self, scene, slots, mirror, is_water, visible, mouth):
+        self.scene, self.slots, self.settings = scene, slots, scene["water"]
+        self.height, self.width = is_water.shape
+        self.visible, self.river_mouth, self.mirror = visible, mouth, mirror.mirror
+        self.rows, self.cols, self.sky_rows, self.shows_sky = mirror.rows, mirror.cols, mirror.sky_rows, mirror.shows_sky
+        self.wet = is_water.ravel()
+        self._prepare_surface()
+
+    def _prepare_surface(self):
         rows, cols = np.nonzero(self.visible)
         self.cells = rows * self.width + cols
         self.cell_rows, self.cell_cols = rows, cols

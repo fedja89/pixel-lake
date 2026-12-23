@@ -14,14 +14,16 @@ NEAR_RING = [[(0, 0), (0, -1)],
 class Rain:
     def __init__(self, settings, slots):
         self.settings, self.slots = settings, slots
-        self.water = self.hard = None
+        self.water = self.hard = self.loose = None
 
     def settle(self, visible, objects):
         rows, cols = np.nonzero(visible)
         self.water = rows, cols
+        if self.loose is None:
+            self.loose = hash01(*np.indices(objects.shape), 703) > 0.8
         above = np.zeros(objects.shape, bool)
         above[1:] = objects[:-1]
-        self.hard = np.nonzero(objects & (~above | (hash01(*np.indices(objects.shape), 703) > 0.8)))
+        self.hard = np.nonzero(objects & (~above | self.loose))
 
     def paint(self, picture, whole, seconds, amount, wind):
         if amount > 0.02:

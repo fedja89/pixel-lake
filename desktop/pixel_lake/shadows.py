@@ -25,7 +25,8 @@ class Shadows:
         lanes = np.arange(first, (width - sun_x) / start, finest, dtype=np.float32)
         xs = np.rint(sun_x + lanes * (zs + start)).astype(np.int32)
         padded = np.pad(self.tops, ((0, 0), (1, 1)))
-        heights = np.take_along_axis(padded, np.clip(xs + 1, 0, width + 1), axis=1)
+        cells = np.clip(xs + 1, 0, width + 1) + np.arange(length, dtype=np.int32)[:, None] * (width + 2)
+        heights = padded.ravel().take(cells)
 
         sink = math.tan(math.radians(angle)) * np.hypot(np.float32(s["row_depth"]), lanes)
         reach = np.maximum.accumulate(heights + zs * sink, axis=0)

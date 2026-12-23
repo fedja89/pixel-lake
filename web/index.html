@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A calm pixel-art lake that follows your real sun, season and weather. By Fedja Lekic.">
+<title>Pixel Lake</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main>
+<div id="view">
+<canvas width="640" height="360" role="img" aria-label="A pixel-art lake below the mountains, with a cabin, a dock and a man who fishes"></canvas>
+<p id="message" role="status">The lake is on the way</p>
+</div>
+<fieldset id="panel" disabled>
+<div id="sliders">
+<label for="time">Time</label><input id="time" type="range" min="0" max="1439" step="5"><output for="time"></output>
+<label for="date">Date</label><input id="date" type="range" min="1" max="365"><output for="date"></output>
+</div>
+<div id="buttons">
+<button id="now" type="button">Now</button>
+<button id="pause" type="button">Pause</button>
+<button id="full" type="button">Full screen</button>
+<label><input id="smooth" type="checkbox" checked>Smooth transition</label>
+</div>
+<div id="groups"></div>
+<footer>
+<a href="https://github.com/fedja89/pixel-lake">Pixel Lake by Fedja Lekic</a>
+<a href="https://github.com/fedja89/pixel-lake/releases/latest">Get it as a wallpaper for Linux Mint</a>
+</footer>
+</fieldset>
+</main>
+</body>
+</html>

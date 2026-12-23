@@ -4,17 +4,12 @@ from pathlib import Path
 
 from gi.repository import GLib
 
+from .choices import CHOICES
+
 CONFIG = Path(GLib.get_user_config_dir())
 FILE = CONFIG / "pixel-lake" / "settings.json"
 ABOUT = ("Written by the tray menu. latitude and longitude: your own place, for example 51.48 and 0.0, read at the "
          "start. null: the place of the system time zone.")
-CHOICES = {
-    "season": {"calendar": "By the calendar", "winter": "Winter", "spring": "Spring", "summer": "Summer",
-               "autumn": "Autumn"},
-    "time": {"real": "Real time", "dawn": "Dawn", "day": "Day", "evening": "Evening", "night": "Night"},
-    "weather": {"natural": "Natural", "clear": "Clear", "cloudy": "Cloudy", "windy": "Windy", "overcast": "Overcast",
-                "rain": "Rain or snow", "storm": "Storm"},
-    "holidays": {"calendar": "By the calendar", "always": "Always", "off": "Off"}}
 
 
 def _degrees(value, limit):

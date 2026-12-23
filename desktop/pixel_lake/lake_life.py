@@ -26,10 +26,8 @@ class LakeLife:
         if self.visible is not None and np.array_equal(visible, self.visible):
             return
         self.visitor = None
-        free = visible.copy()
-        for dy in range(-12, 8):
-            for dx in (-14, -7, 0, 7, 14):
-                free &= np.roll(visible, (dy, dx), (0, 1))
+        beside = np.logical_and.reduce([np.roll(visible, dx, 1) for dx in (-14, -7, 0, 7, 14)])
+        free = np.logical_and.reduce([np.roll(beside, dy, 0) for dy in range(-12, 8)])
         rows, cols = np.nonzero(free)
         places = np.stack([cols, rows], axis=1)
         self.visible = visible
